@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Superficies y texto como variables (valores RGB sin comas) para que el modo oscuro cambie todo desde aquí. */
+:root {
+  --bg: 244 247 249;
+  --surface: 255 255 255;
+  --line: 223 230 237;
+  --fg: 15 34 55;
+  --muted: 92 108 125;
+  --nav: 11 34 57;
+  color-scheme: light;
+}
+.dark {
+  --bg: 8 17 27;
+  --surface: 15 29 44;
+  --line: 35 54 74;
+  --fg: 230 237 243;
+  --muted: 148 163 180;
+  --nav: 5 12 20;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { font-family: 'Inter Variable', Inter, system-ui, sans-serif; }
+  body { @apply bg-bg text-fg antialiased; }
+  :focus-visible { @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-bg; }
+  ::selection { @apply bg-brand-200 text-brand-900; }
+}
+
+@layer components {
+  .card { @apply rounded-xl border border-line bg-surface shadow-soft; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
+  .btn-secondary { @apply btn border border-line bg-surface text-fg hover:bg-bg; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+  .btn-ghost { @apply btn text-muted hover:bg-bg hover:text-fg; }
+  .btn-sm { @apply px-2.5 py-1.5 text-xs; }
+  .input { @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-fg placeholder:text-muted/70 disabled:opacity-60; }
+  .input[aria-invalid='true'] { @apply border-red-500; }
+  .lbl { @apply mb-1 block text-sm font-medium text-fg; }
+  .hint { @apply mt-1 text-xs text-muted; }
+  .err { @apply mt-1 flex items-center gap-1 text-xs font-medium text-red-600; }
+  .dark .err { @apply text-red-400; }
+
+  .badge { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-semibold; }
+  .badge-green { @apply badge bg-emerald-100 text-emerald-800; }
+  .badge-yellow { @apply badge bg-yellow-100 text-yellow-900; }
+  .badge-orange { @apply badge bg-orange-100 text-orange-900; }
+  .badge-red { @apply badge bg-red-100 text-red-800; }
+  .badge-solid-red { @apply badge bg-red-700 text-white; }
+  .badge-gray { @apply badge bg-slate-200 text-slate-700; }
+  .badge-blue { @apply badge bg-sky-100 text-sky-800; }
+  .dark .badge-green { @apply bg-emerald-500/15 text-emerald-300; }
+  .dark .badge-yellow { @apply bg-yellow-500/15 text-yellow-300; }
+  .dark .badge-orange { @apply bg-orange-500/15 text-orange-300; }
+  .dark .badge-red { @apply bg-red-500/15 text-red-300; }
+  .dark .badge-gray { @apply bg-slate-500/20 text-slate-300; }
+  .dark .badge-blue { @apply bg-sky-500/15 text-sky-300; }
+
+  .tabla { @apply w-full border-collapse text-sm; }
+  .tabla th { @apply whitespace-nowrap border-b border-line bg-bg px-3 py-2.5 text-left text-xs font-semibold text-muted; }
+  .tabla td { @apply border-b border-line px-3 py-2.5 align-middle; }
+  .tabla tbody tr:hover { @apply bg-bg/60; }
+  .num { @apply text-right tabular-nums; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .modal-in { animation: modal-in 160ms ease-out; }
+  @keyframes modal-in { from { opacity: 0; transform: translateY(6px) scale(.99); } to { opacity: 1; transform: none; } }
+}
